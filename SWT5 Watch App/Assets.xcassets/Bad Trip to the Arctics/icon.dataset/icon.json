@@ -1,0 +1,146 @@
+{
+  "fill" : {
+    "solid" : "display-p3:0.03311,0.10760,0.21912,1.00000"
+  },
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "image-name" : "Image 12.png",
+          "name" : "Image 12",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              0,
+              -22.81423619910089
+            ]
+          }
+        },
+        {
+          "image-name" : "Image 18.png",
+          "name" : "Image 18",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              0,
+              -3.8162658567207473
+            ]
+          }
+        },
+        {
+          "image-name" : "Image 9.png",
+          "name" : "Image 9",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              294.09239559372304,
+              320.18373414327925
+            ]
+          }
+        },
+        {
+          "image-name" : "Image 10.png",
+          "name" : "Image 10",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              397.09239559372304,
+              -145.22528809829203
+            ]
+          }
+        },
+        {
+          "image-name" : "Image 5.png",
+          "name" : "Image 5",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              367.6461139879068,
+              -22.814236199100833
+            ]
+          }
+        },
+        {
+          "image-name" : "Image 2.png",
+          "name" : "Image 2",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              345.59239559372304,
+              -22.814236199100833
+            ]
+          }
+        },
+        {
+          "image-name" : "Image 8.png",
+          "name" : "Image 8",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              -328.7679435619506,
+              -324
+            ]
+          }
+        },
+        {
+          "image-name" : "Image 11.png",
+          "name" : "Image 11",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              -397.07843339286694,
+              175.18373414327925
+            ]
+          }
+        },
+        {
+          "image-name" : "Image 3.png",
+          "name" : "Image 3",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              -345.57843339286694,
+              0
+            ]
+          }
+        },
+        {
+          "image-name" : "Image 4.png",
+          "name" : "Image 4",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              -330.5,
+              -1.1368683772161603e-13
+            ]
+          }
+        },
+        {
+          "image-name" : "Image 6.png",
+          "name" : "Image 6",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              -320.07843339286694,
+              446.63953532872694
+            ]
+          }
+        }
+      ],
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.5
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "circles" : [
+      "watchOS"
+    ],
+    "squares" : "shared"
+  }
+}

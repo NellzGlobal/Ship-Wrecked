@@ -1,0 +1,21 @@
+{
+  "images" : [
+    {
+      "filename" : "yacht-electric-boat-longboat-boat-top-a9933b4d9dae07b97f047d0fe366ef52.png",
+      "idiom" : "universal",
+      "scale" : "1x"
+    },
+    {
+      "idiom" : "universal",
+      "scale" : "2x"
+    },
+    {
+      "idiom" : "universal",
+      "scale" : "3x"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

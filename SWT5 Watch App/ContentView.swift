@@ -7,42 +7,45 @@
 
 import SwiftUI
 import Combine
+import AVFoundation
 
 struct DodgeGameView: View {
     @StateObject private var game = DodgeGame()
     
     var body: some View {
-        Text("A view")
-//        #if os(watch)
-//        gameContent
-//            .focusable()
-//            .digitalCrownRotation(
-//                $game.crownAccumulator,
-//                from: 0,
-//                through: 1,
-//                by: 0.01,
-//                sensitivity: .medium,
-//                isContinuous: false,
-//                isHapticFeedbackEnabled: true
-//            )
-//            .onChange(of: game.crownAccumulator) { oldValue, newValue in
-//                game.updatePlayerFromCrown(newValue)
-//            }
-//        #endif
+
+
+        gameContent
+            .focusable()
+            .focusEffectDisabled() // to stop crown warning
+            .digitalCrownRotation(
+                $game.crownAccumulator,
+                from: 0,
+                through: 1,
+                by: 0.01,
+                sensitivity: .medium,
+                isContinuous: false,
+                isHapticFeedbackEnabled: true
+            )
+            .onChange(of: game.crownAccumulator) { oldValue, newValue in
+                game.updatePlayerFromCrown(newValue)
+            }
+
     }
     var gameContent: some View {
         ZStack {
             // SCROLLING BACKGROUND - Replace "gameBackground" with your JPG asset name
             ScrollingImageBackground(
-                imageName: "gameBackground", // ⬅️ REPLACE WITH YOUR JPG ASSET NAME
+                imageName: "iceBG3", // ⬅️ REPLACE WITH YOUR JPG ASSET NAME
                 isPlaying: game.state == .playing
             )
+            // BG nneds to be same pixel size as screen for seamlessness
             
             // Game Area
             GeometryReader { geometry in
                 ZStack {
-                    // PLAYER - Replace "playerImage" with your player asset name
-                    Image("madCodey") // ⬅️ REPLACE WITH YOUR PLAYER ASSET NAME
+                    // Player One - Ship
+                    Image("ship1")
                         .resizable()
                         .aspectRatio(contentMode: .fit)
                         .frame(width: 30, height: 30)
@@ -60,37 +63,39 @@ struct DodgeGameView: View {
                         Group {
                             switch obstacle.type {
                             case .badObstacle1:
-                                // BAD OBSTACLE 1 - Replace "obstacle1" with your first bad obstacle
-                                Image("obstacle1") // ⬅️ REPLACE WITH YOUR FIRST BAD OBSTACLE ASSET
+                                // Mad Codey  1 - Bad Objects
+                                Image("madCodey")
                                     .resizable()
                                     .aspectRatio(contentMode: .fit)
                                     .frame(width: 20, height: 20)
                                 
                             case .badObstacle2:
-                                // BAD OBSTACLE 2 - Replace "obstacle2" with your second bad obstacle
-                                Image("obstacle2") // ⬅️ REPLACE WITH YOUR SECOND BAD OBSTACLE ASSET
+                                //  Evil Codey  2 - Bad Objects
+                                Image("evilCodey")
                                     .resizable()
                                     .aspectRatio(contentMode: .fit)
                                     .frame(width: 22, height: 22)
                                 
                             case .badObstacle3:
-                                // BAD OBSTACLE 3 - Replace "obstacle3" with your third bad obstacle
-                                Image("obstacle3") // ⬅️ REPLACE WITH YOUR THIRD BAD OBSTACLE ASSET
+                                //Fat Codey  3 - Bad Objects
+                                Image("fatCodey")
                                     .resizable()
                                     .aspectRatio(contentMode: .fit)
                                     .frame(width: 18, height: 18)
                                 
                             case .fish:
                                 // COLLECTIBLE FISH - Replace "fishCollectible" with your fish asset
-                                Image("fishCollectible") // ⬅️ REPLACE WITH YOUR FISH ASSET
+                                Image("purpFish")
                                     .resizable()
                                     .aspectRatio(contentMode: .fit)
                                     .frame(width: 24, height: 24)
                                     .overlay(
-                                        // Optional: Add a glow effect to make it stand out
+                                        // Optional: Glow Effect
                                         Circle()
-                                            .stroke(Color.yellow.opacity(0.5), lineWidth: 2)
+                                            .stroke(Color.yellow.opacity(0.8), lineWidth: 2)
                                             .frame(width: 28, height: 28)
+                                        
+                                        //Note tO SELF:::Add Fish 3 more cases for more collectables
                                     )
                             }
                         }
@@ -113,28 +118,28 @@ struct DodgeGameView: View {
                     Text("\(game.timeRemaining, specifier: "%.1f")s")
                         .font(.caption2)
                         .foregroundColor(.white)
-                        .shadow(color: .black, radius: 2)
+                        .shadow(color: .black, radius: 4)
                     
                     Spacer()
                     
-                    // Points Display
+                    // Points Counter
                     HStack(spacing: 4) {
-                        Image(systemName: "star.fill")
+                        Image(systemName: "fish.fill")
                             .font(.caption2)
                             .foregroundColor(.yellow)
                         Text("\(game.points)")
                             .font(.caption2)
                             .foregroundColor(.white)
                     }
-                    .shadow(color: .black, radius: 2)
+                    .shadow(color: .black, radius: 4)
                     
                     Spacer()
                     
-                    // Dodged obstacles score
+                    // Dodged Codeys Counter
                     Text("\(game.score)")
                         .font(.caption2)
                         .foregroundColor(.white)
-                        .shadow(color: .black, radius: 2)
+                        .shadow(color: .black, radius: 4)
                 }
                 .padding(.horizontal, 8)
                 .padding(.top, 4)
@@ -143,14 +148,14 @@ struct DodgeGameView: View {
                 
                 if game.state == .gameOver {
                     VStack(spacing: 12) {
-                        Text(game.survivedFullTime ? "Won!" : "Hit!")
+                        Text(game.survivedFullTime ? "Escaped!" : "Wasted!")
                             .font(.title3)
                             .foregroundColor(.white)
                             .shadow(color: .black, radius: 3)
                         
                         VStack(spacing: 4) {
                             HStack {
-                                Image(systemName: "star.fill")
+                                Image(systemName: "fish.fill")
                                     .foregroundColor(.yellow)
                                 Text("Points: \(game.points)")
                             }
@@ -163,7 +168,7 @@ struct DodgeGameView: View {
                         }
                         .shadow(color: .black, radius: 2)
                         
-                        Button("Again") {
+                        Button("Try Again") {
                             game.reset()
                         }
                         .buttonStyle(.borderedProminent)
@@ -171,19 +176,21 @@ struct DodgeGameView: View {
                     }
                 } else if game.state == .ready {
                     VStack(spacing: 10) {
-                        Text("Dodge!")
+                        Text("Escape the Angry Codeys!") // Wrap Text
                             .font(.title2)
                             .foregroundColor(.white)
                             .shadow(color: .black, radius: 3)
-                        Text("Turn crown")
+                            .fixedSize(horizontal: false, vertical: true)
+                            .multilineTextAlignment(.center)
+                        Text("Twist crown")
                             .font(.caption2)
                             .foregroundColor(.white)
                             .shadow(color: .black, radius: 2)
-                        Text("Collect 🐟 for bonus!")
+                        Text("Collect The 🐟")
                             .font(.caption2)
                             .foregroundColor(.yellow)
                             .shadow(color: .black, radius: 2)
-                        Button("Start") {
+                        Button("Drive The Boat!") {
                             game.start()
                         }
                         .buttonStyle(.borderedProminent)
@@ -202,6 +209,7 @@ struct ScrollingImageBackground: View {
     let imageName: String
     let isPlaying: Bool
     @State private var offset: CGFloat = 0
+    @State private var timer: Timer?
     
     var body: some View {
         GeometryReader { geometry in
@@ -219,38 +227,75 @@ struct ScrollingImageBackground: View {
                     .aspectRatio(contentMode: .fill)
                     .frame(width: geometry.size.width, height: geometry.size.height)
                     .clipped()
+                
+                // Third instance for seamless loop
+                Image(imageName)
+                    .resizable()
+                    .aspectRatio(contentMode: .fill)
+                    .frame(width: geometry.size.width, height: geometry.size.height)
+                    .clipped()
+                
+                // Fourth instance for seamless loop
+                Image(imageName)
+                    .resizable()
+                    .aspectRatio(contentMode: .fill)
+                    .frame(width: geometry.size.width, height: geometry.size.height)
+                    .clipped()
             }
             .offset(y: offset)
             .onAppear {
-                if isPlaying {
-                    startScrolling(screenHeight: geometry.size.height)
-                }
+                startScrolling(screenHeight: geometry.size.height)
             }
             .onChange(of: isPlaying) { oldValue, newValue in
                 if newValue {
-                    offset = 0
                     startScrolling(screenHeight: geometry.size.height)
                 } else {
-                    offset = 0
+                    stopScrolling()
                 }
+            }
+            .onDisappear {
+                stopScrolling()
             }
         }
         .ignoresSafeArea()
     }
     
     private func startScrolling(screenHeight: CGFloat) {
-        withAnimation(.linear(duration: 5.0).repeatForever(autoreverses: false)) {
-            offset = -screenHeight
+        // Stop any existing timer
+        timer?.invalidate()
+        timer = nil
+        
+        // Start from the BOTTOM (negative offset to show bottom images first)
+        offset = -screenHeight * 3  // ← Start at bottom of the stack
+        
+        // Create a timer-based animation for more reliable scrolling
+        timer = Timer.scheduledTimer(withTimeInterval: 0.016, repeats: true) { _ in
+            offset += 0.5  // Scroll upward (positive = down the screen)
+            
+            // Reset when we've scrolled past one screen height
+            if offset >= -screenHeight * 2 {  // ← Adjusted threshold
+                offset -= screenHeight
+            }
         }
+    }
+    
+    private func stopScrolling() {
+        timer?.invalidate()
+        timer = nil
     }
 }
 
 // MARK: - Game State
+enum GameState {
+    case ready, playing, gameOver
+}
+
+
 class DodgeGame: ObservableObject {
     @Published var playerPosition: Double
     @Published var obstacles: [Obstacle]
-    @Published var score: Int // Obstacles dodged
-    @Published var points: Int // Points from collecting fish
+    @Published var score: Int // Obstacles Avoided
+    @Published var points: Int // Points From Collecting Fish
     @Published var timeRemaining: Double
     @Published var state: GameState
     @Published var isHit: Bool
@@ -259,33 +304,52 @@ class DodgeGame: ObservableObject {
     
     var screenSize: CGSize = .zero
     
+    private var audioPlayer: AVAudioPlayer?
+    private var isAudioSetup = false
+    
     private var gameTimer: Timer?
     private var spawnTimer: Timer?
     private var updateTimer: Timer?
-    private let gameDuration: Double = 8.0
+    private let gameDuration: Double = 15.0
     private let spawnInterval: TimeInterval = 0.6
-    private let obstacleSpeed: Double = 2.5
+    private let obstacleSpeed: Double = 1.0
     
-    // CONFIGURE THIS: Chance of spawning a fish (0.0 to 1.0)
-    private let fishSpawnChance: Double = 0.25 // 25% chance ⬅️ ADJUST THIS
+    // Chance of spawning a fish (0.0 to 1.0)
+    private let fishSpawnChance: Double = 0.25 // 25% chance - Can be adjusted
     
-    // CONFIGURE THIS: Points awarded per fish collected
-    private let pointsPerFish: Int = 10 // ⬅️ ADJUST THIS
+    // Points awarded per fish collected
+    private let pointsPerFish: Int = 1 // 1 Point - Can be adjusted
     
-    enum GameState {
-        case ready, playing, gameOver
-    }
     
     init() {
         self.playerPosition = 0.5
         self.obstacles = []
         self.score = 0
         self.points = 0
-        self.timeRemaining = 8.0
+        self.timeRemaining = 15.0
         self.state = .ready
         self.isHit = false
         self.survivedFullTime = false
         self.crownAccumulator = 0.5
+    }
+    
+    private func setupAudio() {
+        guard !isAudioSetup else { return }
+        
+        // Game music
+        guard let soundURL = Bundle.main.url(forResource: "goneSurfing", withExtension: "mp3") else {
+            print("Audio file not found")
+            return
+        }
+        
+        do {
+            audioPlayer = try AVAudioPlayer(contentsOf: soundURL)
+            audioPlayer?.numberOfLoops = -1  // Loop forever
+            audioPlayer?.prepareToPlay()
+            isAudioSetup = true
+        } catch {
+            print("Error loading audio: \(error.localizedDescription)")
+        }
     }
     
     func updatePlayerFromCrown(_ value: Double) {
@@ -295,6 +359,8 @@ class DodgeGame: ObservableObject {
     
     @MainActor
     func start() {
+        stopTimers()
+        
         state = .playing
         timeRemaining = gameDuration
         score = 0
@@ -305,12 +371,17 @@ class DodgeGame: ObservableObject {
         playerPosition = 0.5
         crownAccumulator = 0.5
         
+        setupAudio()
+           audioPlayer?.play()
+        
         startTimers()
     }
     
     @MainActor
     func reset() {
-        stopTimers()
+        stopTimers()  // ← Stop timers FIRST
+        audioPlayer?.stop()  // ← Stop audio
+        
         state = .ready
         obstacles = []
         score = 0
@@ -320,6 +391,8 @@ class DodgeGame: ObservableObject {
         survivedFullTime = false
         playerPosition = 0.5
         crownAccumulator = 0.5
+        
+       
     }
     
     @MainActor
@@ -376,19 +449,21 @@ class DodgeGame: ObservableObject {
         }
         
         let obstacle = Obstacle(
-            xPosition: Double.random(in: 0.15...0.85),
+            xPosition: Double.random(in: 0.25...0.75),
             yPosition: -0.05,
-            rotation: Double.random(in: 0...360),
+            rotation: 0,
             type: obstacleType
         )
         obstacles.append(obstacle)
     }
     
     private func updateObstacles() {
+        guard state == .playing else { return }  // ← ADD THIS LINE AT THE TOP
+        
         for i in obstacles.indices {
-            obstacles[i].yPosition += 0.016 / obstacleSpeed
+            obstacles[i].yPosition += 0.010 / obstacleSpeed
             // Make obstacles rotate as they fall
-            obstacles[i].rotation += 3.0
+            //obstacles[i].rotation += 3.0
         }
         
         let initialCount = obstacles.count
@@ -425,7 +500,9 @@ class DodgeGame: ObservableObject {
                     obstaclesToRemove.append(obstacle.id)
                 } else {
                     // Hit a bad obstacle - game over
-                    hitObstacle()
+                    Task { @MainActor in  // ← ADD THIS WRAPPER
+                        hitObstacle()
+                    }
                     return
                 }
             }
@@ -443,6 +520,7 @@ class DodgeGame: ObservableObject {
         #endif
     }
     
+    @MainActor 
     private func hitObstacle() {
         isHit = true
         endGame()
@@ -450,8 +528,13 @@ class DodgeGame: ObservableObject {
     
     @MainActor
     private func endGame() {
+        guard state != .gameOver else { return }  // ← Prevent multiple calls
+        
+        state = .gameOver  // ← Set state FIRST, before stopping timers
+        
         stopTimers()
-        state = .gameOver
+        audioPlayer?.stop()
+        obstacles = []
     }
 }
 
@@ -460,7 +543,7 @@ enum ObstacleType {
     case badObstacle1
     case badObstacle2
     case badObstacle3
-    case fish // Collectible!
+    case fish // Collect for points!
 }
 
 // MARK: - Obstacle Model

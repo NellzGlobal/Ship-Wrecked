@@ -11,7 +11,7 @@ import SwiftUI
 struct SWT5App: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            DodgeGameView()
         }
     }
 }

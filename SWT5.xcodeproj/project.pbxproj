@@ -71,6 +71,29 @@
 		DAFFA44A2F323E5200E6E7D9 /* SWT5 Watch AppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "SWT5 Watch AppUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		DAFFA4772F32426600E6E7D9 /* Exceptions for "SWT5 Watch App" folder in "SWT5" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Assets.xcassets,
+				ContentView.swift,
+				goneSurfing.mp3,
+				SWT5App.swift,
+			);
+			target = DAFFA40D2F323E5000E6E7D9 /* SWT5 */;
+		};
+		DAFFA4782F32426600E6E7D9 /* Exceptions for "SWT5 Watch App" folder in "SWT5 Watch App" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Assets.xcassets,
+				ContentView.swift,
+				goneSurfing.mp3,
+				SWT5App.swift,
+			);
+			target = DAFFA4302F323E5100E6E7D9 /* SWT5 Watch App */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		DAFFA4102F323E5000E6E7D9 /* SWT5 */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
@@ -87,11 +110,6 @@
 			path = SWT5UITests;
 			sourceTree = "<group>";
 		};
-		DAFFA4352F323E5100E6E7D9 /* SWT5 Watch App */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = "SWT5 Watch App";
-			sourceTree = "<group>";
-		};
 		DAFFA4432F323E5200E6E7D9 /* SWT5 Watch AppTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = "SWT5 Watch AppTests";
@@ -100,6 +118,15 @@
 		DAFFA44D2F323E5200E6E7D9 /* SWT5 Watch AppUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = "SWT5 Watch AppUITests";
+			sourceTree = "<group>";
+		};
+		DAFFA4732F32426600E6E7D9 /* SWT5 Watch App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				DAFFA4772F32426600E6E7D9 /* Exceptions for "SWT5 Watch App" folder in "SWT5" target */,
+				DAFFA4782F32426600E6E7D9 /* Exceptions for "SWT5 Watch App" folder in "SWT5 Watch App" target */,
+			);
+			path = "SWT5 Watch App";
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -155,8 +182,8 @@
 			children = (
 				DAFFA4102F323E5000E6E7D9 /* SWT5 */,
 				DAFFA41E2F323E5100E6E7D9 /* SWT5Tests */,
+				DAFFA4732F32426600E6E7D9 /* SWT5 Watch App */,
 				DAFFA4282F323E5100E6E7D9 /* SWT5UITests */,
-				DAFFA4352F323E5100E6E7D9 /* SWT5 Watch App */,
 				DAFFA4432F323E5200E6E7D9 /* SWT5 Watch AppTests */,
 				DAFFA44D2F323E5200E6E7D9 /* SWT5 Watch AppUITests */,
 				DAFFA40F2F323E5000E6E7D9 /* Products */,
@@ -195,6 +222,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				DAFFA4102F323E5000E6E7D9 /* SWT5 */,
+				DAFFA4732F32426600E6E7D9 /* SWT5 Watch App */,
 			);
 			name = SWT5;
 			packageProductDependencies = (
@@ -260,9 +288,6 @@
 			buildRules = (
 			);
 			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				DAFFA4352F323E5100E6E7D9 /* SWT5 Watch App */,
 			);
 			name = "SWT5 Watch App";
 			packageProductDependencies = (

@@ -12,7 +12,7 @@ struct DodgeGameView: View {
     @StateObject private var game = DodgeGame()
     
     var body: some View {
-        Text("A view")
+        Text("El oh El, welcome To The Phone View; Please Play This Game On An Apple Watch")
 //        #if os(watch)
 //        gameContent
 //            .focusable()
